@@ -1,17 +1,21 @@
-# User-specific stuff
-.idea/
-run/
+# gradle
 .gradle/
-plugin/dependency-reduced-pom.xml
-mongo-connector/dependency-reduced-pom.xml
-
-# Test Sources
-**/src/test
-
-# Compiled files
-**/out
-**/target
-*.class
-*.jar
-*.iml
 build/
+out/
+classes/
+
+# ides
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# dev runs
+run/
+
+# java
+hs_err_*.log
+*.hprof
+__pycache__/

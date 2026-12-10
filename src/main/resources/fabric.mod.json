@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "portal_accessibility",
+  "version": "${version}",
+
+  "name": "Nether Portal Accessibility",
+  "description": "Lets you open inventories, chat and other screens while standing in a nether portal",
+  "authors": [
+    "KxmischesDomi",
+    "DomiIRL"
+  ],
+  "contact": {
+    "sources": "https://github.com/DomiIRL/Nether-Portal-Accessibility",
+    "issues": "https://github.com/DomiIRL/Nether-Portal-Accessibility/issues",
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/nether-portal-accessibility"
+  },
+
+  "license": "Custom License",
+  "icon": "assets/portal_accessibility/icon.png",
+
+  "environment": "client",
+  "mixins": [
+    "portal_accessibility.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "${minecraft}"
+  }
+}

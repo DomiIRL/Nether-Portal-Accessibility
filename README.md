@@ -8,3 +8,33 @@ Makes it possible to open the inventory, chat, escape and other screens while be
 
 ![](https://media.discordapp.net/attachments/864603904728629299/978749313054306364/unknown.png?width=1276&height=676)
 ![](https://media.discordapp.net/attachments/864603904728629299/978749540838572042/unknown.png?width=1276&height=676)
+
+The mod only runs on the client. A server does not need it and a client with it can join any server.
+
+## Supported versions
+
+One branch builds every version and loader with [Stonecutter](https://stonecutter.kikugie.dev/). A node is a Minecraft
+version and a loader, listed in `settings.gradle.kts`:
+
+| Loader | Minecraft |
+|---|---|
+| Fabric | 1.18.2, 1.19.2, 1.20.1, 1.20.4, 1.20.6, 1.21.1, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3, 26.4 |
+| NeoForge | 1.20.4, 1.20.6, 1.21.1, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3, 26.4 |
+| Forge | 1.18.2, 1.19.2, 1.20.1, 1.20.6, 1.21.1, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3, 26.4 |
+
+Each jar covers the Minecraft versions named in `stonecutter.properties.toml` and is called
+`NetherPortalAccessibility-<version>+<node>.jar`.
+
+## Building
+
+```
+./gradlew :26.3-fabric:buildAndCollect
+```
+
+builds one node into `build/libs/<version>/`. Use JDK 25 for the Gradle run; each node picks its own Java toolchain.
+The older per-version code lives on the branches `1.16` to `1.19`.
+
+## Releasing
+
+Publishing a GitHub release `v<mod.version>` builds every node and uploads the jars to CurseForge
+(`.github/workflows/publish.yml`). The repository needs the secret `CURSEFORGE_TOKEN`.

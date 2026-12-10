@@ -1,0 +1,6 @@
+{
+  "pack": {
+    "description": "Nether Portal Accessibility resources",
+    ${pack_format}
+  }
+}

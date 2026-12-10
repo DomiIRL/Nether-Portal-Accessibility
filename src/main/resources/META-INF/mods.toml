@@ -1,0 +1,22 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "Custom License"
+issueTrackerURL = "https://github.com/DomiIRL/Nether-Portal-Accessibility/issues"
+# A client-only mod: a server without it and a client with it can connect
+displayTest = "IGNORE_SERVER_VERSION"
+
+[[mods]]
+modId = "portal_accessibility"
+version = "${version}"
+displayName = "Nether Portal Accessibility"
+authors = "KxmischesDomi, DomiIRL"
+description = "Lets you open inventories, chat and other screens while standing in a nether portal"
+logoFile = "assets/portal_accessibility/icon.png"
+displayURL = "https://www.curseforge.com/minecraft/mc-mods/nether-portal-accessibility"
+
+[[dependencies.portal_accessibility]]
+modId = "minecraft"
+mandatory = true
+versionRange = "${minecraft}"
+ordering = "NONE"
+side = "CLIENT"

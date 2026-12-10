@@ -1,0 +1,22 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "Custom License"
+issueTrackerURL = "https://github.com/DomiIRL/Nether-Portal-Accessibility/issues"
+
+[[mods]]
+modId = "portal_accessibility"
+version = "${version}"
+displayName = "Nether Portal Accessibility"
+authors = "KxmischesDomi, DomiIRL"
+description = "Lets you open inventories, chat and other screens while standing in a nether portal"
+${icon_key} = "assets/portal_accessibility/icon.png"
+displayURL = "https://www.curseforge.com/minecraft/mc-mods/nether-portal-accessibility"
+
+[[mixins]]
+config = "portal_accessibility.mixins.json"
+
+[[dependencies.portal_accessibility]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft}"
+side = "CLIENT"
