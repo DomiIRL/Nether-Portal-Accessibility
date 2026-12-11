@@ -36,5 +36,5 @@ The older per-version code lives on the branches `1.16` to `1.19`.
 
 ## Releasing
 
-Publishing a GitHub release `v<mod.version>` builds every node and uploads the jars to CurseForge
-(`.github/workflows/publish.yml`). The repository needs the secret `CURSEFORGE_TOKEN`.
+Publishing a GitHub release `v<mod.version>` builds every node and uploads the jars to Modrinth and CurseForge
+(`.github/workflows/publish.yml`). The repository needs the secrets `MODRINTH_TOKEN` and `CURSEFORGE_TOKEN`.

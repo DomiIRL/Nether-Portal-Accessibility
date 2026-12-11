@@ -1,4 +1,4 @@
-# Publishing a GitHub release uploads every node's jar that CurseForge does not have yet for this mod.version
+# Publishing a GitHub release uploads every node's jar that Modrinth or CurseForge does not have yet for this mod.version
 # and attaches it to the release. The tag is "v" + mod.version from stonecutter.properties.toml, or that plus "-<anything>"
 # (v1.1-26.5) to publish the same version again: only nodes added since get uploaded. "alpha" or "beta" in the version
 # marks the upload.
@@ -14,7 +14,7 @@ on:
         description: release tag to build and upload, e.g. v1.1.1
         required: true
       only:
-        description: space-separated node:platform pairs, e.g. "1.21.5-fabric:Curseforge 1.21.8-forge:Curseforge"
+        description: space-separated node:platform pairs, e.g. "1.21.5-fabric:Modrinth 1.21.8-forge:Curseforge"
         required: true
 
 permissions:
@@ -50,6 +50,7 @@ jobs:
         id: list
         env:
           ONLY: ${{ inputs.only }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
         run: python3 .github/publish_jobs.py "$MOD_VERSION" $ONLY >> "$GITHUB_OUTPUT"
 
   # Each jar is built once and both sites get that same file
@@ -129,6 +130,7 @@ jobs:
           exit 1
       - name: upload
         env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
         run: |
           export RELEASE_CHANGELOG="$(gh release view "$TAG" --json body -q .body)"

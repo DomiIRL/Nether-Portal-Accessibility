@@ -5,13 +5,14 @@ import org.gradle.api.file.RegularFile
 import org.gradle.api.provider.Provider
 import org.gradle.kotlin.dsl.configure
 
-// Uploads one node's jar to CurseForge (the mod has no Modrinth project) through `publishMods`. Without the tokens in the
+// Uploads one node's jar to Modrinth and CurseForge through `publishMods`. Without the tokens in the
 // environment it only does a dry run, so the task can be checked locally. PREBUILT_JAR, a path relative to the
 // root project, uploads that file instead and builds nothing, so a retry uploads the same jar.
 fun Project.publishToModSites(jar: Provider<RegularFile>, loader: String, minecraftVersions: List<String>, java: JavaVersion) {
     pluginManager.apply("me.modmuss50.mod-publish-plugin")
 
     val modVersion = version.toString().substringBefore('+')
+    val modrinthToken = providers.environmentVariable("MODRINTH_TOKEN")
     val curseforgeToken = providers.environmentVariable("CURSEFORGE_TOKEN")
     val prebuiltJar = providers.environmentVariable("PREBUILT_JAR").orNull
     val loaderName = loader.replaceFirstChar { it.uppercase() }.replace("forge", "Forge")
@@ -33,7 +34,13 @@ fun Project.publishToModSites(jar: Provider<RegularFile>, loader: String, minecr
             }
         )
         modLoaders.add(loader)
-        dryRun.set(curseforgeToken.orNull == null)
+        dryRun.set(modrinthToken.orNull == null || curseforgeToken.orNull == null)
+
+        modrinth {
+            accessToken.set(modrinthToken)
+            projectId.set("Dk92EgLK")
+            this.minecraftVersions.addAll(minecraftVersions)
+        }
 
         curseforge {
             accessToken.set(curseforgeToken)

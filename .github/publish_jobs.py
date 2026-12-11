@@ -1,14 +1,15 @@
 # Prints the build and upload jobs of a publish run as GitHub step outputs: every node:platform pair whose jar is not
-# on that site yet (CurseForge only, the mod has no Modrinth project), so publishing the same mod.version again only uploads the nodes added since.
+# on that site yet, so publishing the same mod.version again only uploads the nodes added since.
 # Usage: publish_jobs.py <mod.version> [node:platform ...]   (pairs given: exactly those, nothing skipped)
-import json, subprocess, sys, urllib.request
+import json, os, subprocess, sys, urllib.request
 
 CURSEFORGE_PROJECT = 623726
-PLATFORMS = ("Curseforge",)
+MODRINTH_PROJECT = "Dk92EgLK"
+PLATFORMS = ("Modrinth", "Curseforge")
 
 
-def get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "NetherPortalAccessibility-publish"})
+def get(url, headers={}):
+    req = urllib.request.Request(url, headers={"User-Agent": "NetherPortalAccessibility-publish", **headers})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
@@ -24,9 +25,18 @@ def curseforge_files():
             return names
 
 
-def missing(nodes, version, on_curseforge):
+def modrinth_versions():
+    # The token is only needed while the project is still a draft
+    token = os.environ.get("MODRINTH_TOKEN")
+    versions = get(f"https://api.modrinth.com/v2/project/{MODRINTH_PROJECT}/version", {"Authorization": token} if token else {})
+    return {v["version_number"] for v in versions}
+
+
+def missing(nodes, version, on_curseforge, on_modrinth):
     pairs = []
     for node in nodes:
+        if f"{version}+{node}" not in on_modrinth:
+            pairs.append((node, "Modrinth"))
         # CurseForge stores the jar name with "+" turned into "-"
         if f"NetherPortalAccessibility-{version}-{node}.jar" not in on_curseforge:
             pairs.append((node, "Curseforge"))
@@ -44,7 +54,7 @@ if __name__ == "__main__":
         pairs = [tuple(p.split(":")) for p in only]
     else:
         nodes = json.loads(subprocess.check_output([sys.executable, ".github/nodes.py"]))
-        pairs = missing(nodes, version, curseforge_files())
+        pairs = missing(nodes, version, curseforge_files(), modrinth_versions())
         done = len(nodes) * len(PLATFORMS) - len(pairs)
         print(f"{done} uploads of {version} already on the sites, {len(pairs)} to go: {pairs}", file=sys.stderr)
     for line in outputs(pairs):
