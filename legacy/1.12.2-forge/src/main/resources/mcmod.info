@@ -1,0 +1,14 @@
+[
+  {
+    "modid": "portal_accessibility",
+    "name": "Nether Portal Accessibility",
+    "description": "Lets you open inventories, chat and other screens while standing in a nether portal",
+    "version": "${version}",
+    "mcversion": "1.12.2",
+    "url": "https://www.curseforge.com/minecraft/mc-mods/nether-portal-accessibility",
+    "authorList": ["DomiIRL"],
+    "logoFile": "assets/portal_accessibility/icon.png",
+    "requiredMods": ["mixinbooter"],
+    "dependencies": ["mixinbooter"]
+  }
+]
