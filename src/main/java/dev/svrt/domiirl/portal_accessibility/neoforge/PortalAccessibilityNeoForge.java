@@ -1,5 +1,5 @@
 //? if neoforge {
-/*package dev.domiirl.portal_accessibility.neoforge;
+/*package dev.svrt.domiirl.portal_accessibility.neoforge;
 
 import net.neoforged.fml.common.Mod;
 

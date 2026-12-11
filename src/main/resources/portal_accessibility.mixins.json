@@ -1,7 +1,7 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "dev.domiirl.portal_accessibility.mixin",
+  "package": "dev.svrt.domiirl.portal_accessibility.mixin",
   "compatibilityLevel": "JAVA_17",
   "client": [
     "LocalPlayerMixin"
