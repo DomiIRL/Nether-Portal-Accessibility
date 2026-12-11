@@ -1,7 +1,7 @@
 # Prints the build and upload jobs of a publish run as GitHub step outputs: every node:platform pair whose jar is not
 # on that site yet, so publishing the same mod.version again only uploads the nodes added since.
 # Usage: publish_jobs.py <mod.version> [node:platform ...]   (pairs given: exactly those, nothing skipped)
-import json, os, subprocess, sys, urllib.request
+import json, subprocess, sys, urllib.error, urllib.request
 
 CURSEFORGE_PROJECT = 623726
 MODRINTH_PROJECT = "Dk92EgLK"
@@ -26,10 +26,13 @@ def curseforge_files():
 
 
 def modrinth_versions():
-    # The token is only needed while the project is still a draft
-    token = os.environ.get("MODRINTH_TOKEN")
-    versions = get(f"https://api.modrinth.com/v2/project/{MODRINTH_PROJECT}/version", {"Authorization": token} if token else {})
-    return {v["version_number"] for v in versions}
+    # A draft project answers 404 to anonymous requests: nothing is published there yet
+    try:
+        return {v["version_number"] for v in get(f"https://api.modrinth.com/v2/project/{MODRINTH_PROJECT}/version")}
+    except urllib.error.HTTPError as e:
+        if e.code != 404:
+            raise
+        return set()
 
 
 def missing(nodes, version, on_curseforge, on_modrinth):
