@@ -1,6 +1,6 @@
 mod.id = "portal_accessibility"
 mod.version = "1.1"
-mod.group = "de.kxmischesdomi"
+mod.group = "dev.domiirl"
 mod.archives_name = "NetherPortalAccessibility"
 
 deps.fabric_loader = "0.19.5"

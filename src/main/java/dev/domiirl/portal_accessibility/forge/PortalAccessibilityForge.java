@@ -1,5 +1,5 @@
 //? if forge {
-/*package de.kxmischesdomi.portal_accessibility.forge;
+/*package dev.domiirl.portal_accessibility.forge;
 
 import net.minecraftforge.fml.common.Mod;
 

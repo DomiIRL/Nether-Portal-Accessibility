@@ -1,4 +1,4 @@
-package de.kxmischesdomi.portal_accessibility.mixin;
+package dev.domiirl.portal_accessibility.mixin;
 
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
