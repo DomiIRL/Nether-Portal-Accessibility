@@ -11,16 +11,29 @@ base.archivesName = prop("mod.archives_name")
 val requiredJava: JavaVersion = when {
     sc.current.parsed >= "26.1" -> JavaVersion.VERSION_25
     sc.current.parsed >= "1.20.5" -> JavaVersion.VERSION_21
-    else -> JavaVersion.VERSION_17
+    sc.current.parsed >= "1.18" -> JavaVersion.VERSION_17
+    sc.current.parsed >= "1.17" -> JavaVersion.VERSION_16
+    else -> JavaVersion.VERSION_1_8
+}
+
+// Loom can only split client and common for Minecraft versions with a bundled server jar; below that the client
+// set is compiled into the one merged jar, as on Forge
+val splitSourceSets = sc.current.parsed >= "1.18"
+if (!splitSourceSets) {
+    val client: SourceSet by sourceSets.creating
+    sourceSets.main {
+        java.source(client.java)
+        resources.source(client.resources)
+    }
 }
 
 loom {
-    splitEnvironmentSourceSets()
+    if (splitSourceSets) splitEnvironmentSourceSets()
 
     mods {
         register("portal_accessibility") {
             sourceSet(sourceSets.main.get())
-            sourceSet(sourceSets.getByName("client"))
+            if (splitSourceSets) sourceSet(sourceSets.getByName("client"))
         }
     }
 
@@ -53,6 +66,11 @@ tasks {
         )
         inputs.properties(props)
         filesMatching("fabric.mod.json") { expand(props) }
+
+        // The mixin config targets Java 17; older games run on an older JVM whose Mixin rejects that level
+        if (requiredJava < JavaVersion.VERSION_17) {
+            filesMatching("portal_accessibility.mixins.json") { filter { it.replace("JAVA_17", "JAVA_${requiredJava.majorVersion}") } }
+        }
         exclude("META-INF/neoforge.mods.toml", "META-INF/mods.toml", "pack.mcmeta")
     }
 

@@ -23,7 +23,7 @@ plugins {
 }
 
 // ModDevGradle's legacy plugin covers Forge 1.17 to 1.20.1; Forge 1.20.2-1.20.4 has no Gradle 9 toolchain, NeoForge covers those
-val legacyForge = setOf("1.20.1", "1.19.2", "1.18.2")
+val legacyForge = setOf("1.20.1", "1.19.2", "1.18.2", "1.17.1")
 
 stonecutter {
     create(rootProject) {
@@ -52,6 +52,10 @@ stonecutter {
         mc("1.20.1", "fabric", "forge")
         mc("1.19.2", "fabric", "forge")
         mc("1.18.2", "fabric", "forge")
+        mc("1.17.1", "fabric", "forge")
+        mc("1.16.5", "fabric")
+        mc("1.15.2", "fabric")
+        mc("1.14.4", "fabric")
         vcsVersion = "26.3-fabric"
     }
 }

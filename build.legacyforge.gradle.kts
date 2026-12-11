@@ -13,6 +13,7 @@ base.archivesName = prop("mod.archives_name")
 
 val requiredJava: JavaVersion = when {
     sc.current.parsed >= "1.18" -> JavaVersion.VERSION_17
+    sc.current.parsed >= "1.17" -> JavaVersion.VERSION_16
     else -> JavaVersion.VERSION_1_8
 }
 
@@ -71,6 +72,10 @@ tasks {
         )
         inputs.properties(props)
         filesMatching(listOf("META-INF/mods.toml", "pack.mcmeta")) { expand(props) }
+        // The mixin config targets Java 17; older games run on an older JVM whose Mixin rejects that level
+        if (requiredJava < JavaVersion.VERSION_17) {
+            filesMatching("portal_accessibility.mixins.json") { filter { it.replace("JAVA_17", "JAVA_${requiredJava.majorVersion}") } }
+        }
         // The mixin config names the refmap the annotation processor writes
         filesMatching("portal_accessibility.mixins.json") {
             filter { line -> if (line.trimStart().startsWith("\"package\"")) "$line\n  \"refmap\": \"portal_accessibility.refmap.json\"," else line }
