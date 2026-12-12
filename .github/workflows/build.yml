@@ -34,6 +34,9 @@ jobs:
         run: |
           tasks=$(for n in $(python3 .github/nodes.py ${{ matrix.loader }}); do echo ":$n:build :$n:buildAndCollect"; done)
           ./gradlew --configure-on-demand --no-configuration-cache $tasks
+          for d in legacy/*-${{ matrix.loader }}; do
+            if [ -d "$d" ]; then ./gradlew -p "$d" build buildAndCollect; fi
+          done
       - name: capture build artifacts
         uses: actions/upload-artifact@v4
         with:

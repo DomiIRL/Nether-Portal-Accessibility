@@ -80,7 +80,7 @@ jobs:
       - name: build
         run: |
           for attempt in 1 2 3; do
-            ./gradlew $GRADLE_ARGS ":${{ matrix.node }}:buildAndCollect" && exit 0
+            .github/gradle_node.sh "${{ matrix.node }}" buildAndCollect $GRADLE_ARGS && exit 0
             sleep 30
           done
           exit 1
@@ -123,7 +123,7 @@ jobs:
       - name: resolve plugins
         run: |
           for attempt in 1 2 3; do
-            ./gradlew $GRADLE_ARGS ":${{ matrix.node }}:help" && exit 0
+            .github/gradle_node.sh "${{ matrix.node }}" help $GRADLE_ARGS && exit 0
             sleep 30
           done
           exit 1
@@ -133,5 +133,5 @@ jobs:
           CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
         run: |
           export RELEASE_CHANGELOG="$(gh release view "$TAG" --json body -q .body)"
-          export PREBUILT_JAR="$(find prebuilt -name 'NetherPortalAccessibility-*.jar')"
-          ./gradlew $GRADLE_ARGS ":${{ matrix.node }}:publish${{ matrix.platform }}"
+          export PREBUILT_JAR="$(find "$PWD/prebuilt" -name 'NetherPortalAccessibility-*.jar')"
+          .github/gradle_node.sh "${{ matrix.node }}" "publish${{ matrix.platform }}" $GRADLE_ARGS
