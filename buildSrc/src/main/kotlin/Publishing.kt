@@ -9,7 +9,8 @@ import org.gradle.kotlin.dsl.configure
 // Uploads one node's jar to Modrinth and CurseForge through `publishMods`. Without the tokens in the
 // environment it only does a dry run, so the task can be checked locally. PREBUILT_JAR, a path relative to the
 // root project, uploads that file instead and builds nothing, so a retry uploads the same jar.
-fun Project.publishToModSites(jar: Provider<RegularFile>, loader: String, minecraftVersions: List<String>, java: JavaVersion) {
+fun Project.publishToModSites(jar: Provider<RegularFile>, loader: String, minecraftVersions: List<String>, java: JavaVersion,
+                               modrinthRequires: List<String> = emptyList(), curseforgeRequires: List<String> = emptyList()) {
     pluginManager.apply("me.modmuss50.mod-publish-plugin")
 
     val modVersion = version.toString().substringBefore('+')
@@ -42,6 +43,7 @@ fun Project.publishToModSites(jar: Provider<RegularFile>, loader: String, minecr
             projectId.set("Dk92EgLK")
             environment.set(ModrinthEnvironment.CLIENT_ONLY)
             this.minecraftVersions.addAll(minecraftVersions)
+            modrinthRequires.forEach { requires(it) }
         }
 
         curseforge {
@@ -51,6 +53,7 @@ fun Project.publishToModSites(jar: Provider<RegularFile>, loader: String, minecr
             javaVersions.add(java)
             client.set(true)
             server.set(false)
+            curseforgeRequires.forEach { requires(it) }
         }
     }
 }

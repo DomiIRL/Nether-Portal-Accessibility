@@ -57,4 +57,5 @@ tasks {
     }
 }
 
-publishToModSites(tasks.named<org.gradle.jvm.tasks.Jar>("reobfJar").flatMap { it.archiveFile }, "forge", listOf("1.12.2"), JavaVersion.VERSION_1_8)
+publishToModSites(tasks.named<org.gradle.jvm.tasks.Jar>("reobfJar").flatMap { it.archiveFile }, "forge", listOf("1.12.2"), JavaVersion.VERSION_1_8,
+    modrinthRequires = listOf("mixinbooter"), curseforgeRequires = listOf("mixin-booter"))
