@@ -1,5 +1,5 @@
-// Forge 1.7.10 on RetroFuturaGradle, like legacy/1.12.2-forge. Mixins come from UniMixins; LoadingPlugin registers
-// the mixin config, since nothing on 1.7.10 reads a MixinConfigs manifest entry.
+// Forge 1.7.10 on RetroFuturaGradle, like legacy/1.12.2-forge. Mixins come from UniMixins; the manifest registers the
+// mixin config. A coremod constructor calling MixinBootstrap fails when this jar sorts before UniMixins in mods/.
 plugins {
     id("com.gtnewhorizons.retrofuturagradle") version "2.0.3"
     id("neoforge-mutex")
@@ -38,17 +38,14 @@ dependencies {
 
 tasks {
     processResources {
-        val props = mapOf("version" to modVersion)
-        inputs.properties(props)
-        filesMatching("mcmod.info") { expand(props) }
         from(root.resolve("src/main/resources/assets")) { into("assets") }
     }
 
     jar {
         from(root.resolve("LICENSE")) { rename { "${it}_NetherPortalAccessibility" } }
         manifest.attributes(
-            "FMLCorePlugin" to "dev.svrt.domiirl.portal_accessibility.LoadingPlugin",
-            "FMLCorePluginContainsFMLMod" to "true",
+            "TweakClass" to "org.spongepowered.asm.launch.MixinTweaker",
+            "MixinConfigs" to "portal_accessibility.mixins.json",
         )
     }
 
