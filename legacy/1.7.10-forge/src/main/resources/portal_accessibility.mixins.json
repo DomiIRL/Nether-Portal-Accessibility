@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.svrt.domiirl.portal_accessibility.mixin",
+  "refmap": "portal_accessibility.refmap.json",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "EntityPlayerSPMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

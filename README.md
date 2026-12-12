@@ -20,13 +20,14 @@ version and a loader, listed in `settings.gradle.kts`:
 |---|---|
 | Fabric | 1.14.4, 1.15.2, 1.16.5, 1.17.1, 1.18.2, 1.19.2, 1.20.1, 1.20.4, 1.20.6, 1.21.1, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3, 26.4 |
 | NeoForge | 1.20.4, 1.20.6, 1.21.1, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3, 26.4 |
-| Forge | 1.12.2, 1.17.1, 1.18.2, 1.19.2, 1.20.1, 1.20.6, 1.21.1, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3, 26.4 |
+| Forge | 1.7.10, 1.12.2, 1.17.1, 1.18.2, 1.19.2, 1.20.1, 1.20.6, 1.21.1, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2, 26.3, 26.4 |
 
 Each jar covers the Minecraft versions named in `stonecutter.properties.toml` and is called
 `NetherPortalAccessibility-<version>+<node>.jar`.
 
 Forge 1.12.2 is a separate Gradle build in `legacy/1.12.2-forge` and needs
 [MixinBooter](https://modrinth.com/mod/mixinbooter) up to 12.4; MixinBooter 12.5 to 12.7 crash Forge 1.12.2 at startup.
+Forge 1.7.10 is built the same way in `legacy/1.7.10-forge` and needs [UniMixins](https://modrinth.com/mod/unimixins).
 
 ## Building
 
