@@ -1,4 +1,4 @@
-package dev.domiirl.portal_accessibility;
+package dev.svrt.domiirl.portal_accessibility;
 
 import net.minecraftforge.fml.common.Mod;
 

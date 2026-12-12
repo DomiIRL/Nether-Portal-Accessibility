@@ -1,4 +1,4 @@
-package dev.domiirl.portal_accessibility.mixin;
+package dev.svrt.domiirl.portal_accessibility.mixin;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;

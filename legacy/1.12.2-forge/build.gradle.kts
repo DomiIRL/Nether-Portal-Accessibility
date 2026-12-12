@@ -10,7 +10,7 @@ val modVersion = Regex("""(?m)^mod\.version\s*=\s*"([^"]+)"""")
     .find(root.resolve("stonecutter.properties.toml").readText())!!.groupValues[1]
 
 version = "$modVersion+1.12.2-forge"
-group = "dev.domiirl"
+group = "dev.svrt.domiirl"
 base.archivesName = "NetherPortalAccessibility"
 
 java.toolchain {
@@ -31,7 +31,7 @@ repositories {
 }
 
 dependencies {
-    val mixin = modUtils.enableMixins("zone.rong:mixinbooter:12.7", "portal_accessibility.refmap.json") as String
+    val mixin = modUtils.enableMixins("zone.rong:mixinbooter:12.3", "portal_accessibility.refmap.json") as String
     implementation(mixin) { isTransitive = false }
     annotationProcessor(mixin)
 }
