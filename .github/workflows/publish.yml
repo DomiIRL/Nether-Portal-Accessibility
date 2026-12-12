@@ -50,6 +50,7 @@ jobs:
         id: list
         env:
           ONLY: ${{ inputs.only }}
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
         run: python3 .github/publish_jobs.py "$MOD_VERSION" $ONLY >> "$GITHUB_OUTPUT"
 
   # Each jar is built once and both sites get that same file

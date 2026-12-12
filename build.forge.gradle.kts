@@ -30,6 +30,9 @@ repositories {
     minecraft.mavenizer(this)
     maven(fg.forgeMaven)
     maven(fg.minecraftLibsMaven)
+    // Google's mirror of Maven Central, asked before Central: Central answers 429 to CI runners and Gradle then
+    // fails instead of trying the next repository
+    maven("https://maven-central.storage-download.googleapis.com/maven2/") { name = "MavenCentralMirror" }
     mavenCentral()
 }
 
